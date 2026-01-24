@@ -1,0 +1,32 @@
+data:
+  csv: "data/raw/Wholesale_customers_data.csv"
+  id_cols: ["Channel", "Region"] # Metadata
+
+preprocess:
+  log_transform: true
+  clip_quantile: 0.999   # set to 0 to disable
+
+kmeans:
+  k_min: 2
+  k_max: 10
+  random_state: 42
+  n_init: 20
+  max_iter: 300
+
+selection:
+  choose: "silhouette"   # silhouette | calinski_harabasz | davies_bouldin | elbow
+
+stability:
+  seeds: [1, 2, 3, 4, 5]
+
+output:
+  out_dir: "."
+  models_dir: "models"
+  reports_dir: "reports"
+  processed_dir: "data/processed"
+
+plots:
+  enabled: true
+  fig_dir: "reports/figures"
+  dpi: 200
+  format: "png"   # png | pdf | svg
